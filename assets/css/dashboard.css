@@ -1,0 +1,249 @@
+/* ==================== 0. ROOT & GLOBALS ==================== */
+:root {
+    --primary: #3b82f6; 
+    --sidebar-bg: #1e293b; 
+    --sidebar-width: 260px;
+    --bg-body: #f1f5f9;
+    --light-border: #f1f5f9;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-body);
+    font-size: 0.95rem; 
+    color: #334155;
+    overflow-x: hidden;
+}
+
+/* ==================== 1. SIDEBAR & MENU ==================== */
+.sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: var(--sidebar-width); background-color: var(--sidebar-bg);
+    z-index: 1000; transition: all 0.3s ease-in-out;
+    padding-top: 0; overflow-y: auto;
+}
+
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+.sidebar-brand {
+    height: 75px; display: flex; align-items: center; padding: 0 24px;
+    color: white; font-weight: 800; font-size: 1.35rem; 
+    background: rgba(0,0,0,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.nav-title {
+    padding: 20px 24px 10px; font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; color: #64748b; letter-spacing: 0.5px;
+}
+
+/* Style Dasar Link Menu */
+.nav-link {
+    color: #e1d9cb !important; padding: 12px 24px; font-weight: 600;
+    font-size: 0.95rem; display: flex; align-items: center;
+    transition: all 0.2s; border-left: 4px solid transparent;
+}
+
+.nav-link:hover { color: white; background-color: rgba(255,255,255,0.05); }
+
+/* Jarak Ikon */
+.nav-link i { 
+    margin-right: 15px; 
+    font-size: 1.25rem; 
+    width: 20px; text-align: center;
+}
+
+/* --- PERUBAHAN UTAMA DI SINI (LOGIKA AKTIF MENU) --- */
+
+/* 1. Status Aktif Link Tunggal (Beranda dll) - Gaya Blok */
+.nav-link.active {
+    color: white;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0) 100%);
+    border-left-color: var(--primary);
+}
+
+/* 2. Status Aktif Menu Induk (Parent) - Gaya Blok Gelap */
+.nav-link.active-parent {
+    color: white !important; 
+    background-color: rgba(0, 0, 0, 0.3); /* Background lebih gelap */
+    border-left-color: white; /* Garis Putih Penanda Induk */
+}
+
+/* 3. Wadah Submenu */
+.submenu { 
+    background: rgba(0, 0, 0, 0.2); 
+    list-style: none; 
+    padding: 5px 0; 
+}
+
+/* --- 2. SETTING ITEM LINK SUBMENU --- */
+.submenu .nav-link { 
+    padding-left: 58px; /* Memberi ruang agar teks tidak menabrak titik */
+    padding-top: 8px; 
+    padding-bottom: 8px; 
+    font-size: 0.85rem; 
+    font-weight: 400; 
+    color: #94a3b8; 
+    border-left: none; 
+    position: relative; /* WAJIB ADA: agar titik bisa menempel di sini */
+    display: block; /* Memastikan link memenuhi lebar */
+}
+
+/* --- 3. MEMBUAT TITIK (BULLET) DEFAULT --- */
+.submenu .nav-link::before {
+    content: ""; /* WAJIB ADA: Jika dihapus, titik hilang */
+    position: absolute;
+    left: 28px; /* Mengatur jarak titik dari kiri */
+    top: 50%;   /* Posisi vertikal di tengah */
+    transform: translateY(-50%); /* Menyeimbangkan posisi tengah */
+    
+    width: 6px; 
+    height: 6px;
+    border-radius: 50%; /* Membuat kotak menjadi bulat */
+    
+    /* Warna Titik Saat Belum Dipilih (Putih Transparan) */
+    background-color: rgba(255, 255, 255, 0.4); 
+    
+    transition: all 0.3s ease; /* Animasi halus saat berubah warna */
+    z-index: 5; /* Memastikan titik berada di atas background */
+}
+
+/* --- 4. EFEK SAAT MOUSE DIARAHKAN (HOVER) --- */
+.submenu .nav-link:hover::before {
+    background-color: rgba(255, 255, 255, 0.8); /* Titik jadi lebih terang */
+    transform: translateY(-50%) scale(1.2); /* Titik membesar sedikit */
+}
+
+/* --- 5. EFEK SAAT MENU AKTIF (DIPILIH) --- */
+.submenu .nav-link.active {
+    color: white !important; 
+    background-color: transparent;   
+    font-weight: 700;                
+}
+
+.submenu .nav-link.active::before {
+    background-color: #ffffff; /* Titik jadi Putih Solid */
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8); /* Efek cahaya bersinar */
+    width: 8px; /* Ukuran membesar */
+    height: 8px;
+}
+
+/* --- END PERUBAHAN --- */
+
+/* Multilevel Chevron */
+.sidebar .nav-link .bi-chevron-down {
+    transition: transform 0.3s ease; font-size: 0.75rem; margin-left: auto; opacity: 0.7;
+}
+.sidebar .nav-link[aria-expanded="true"] .bi-chevron-down { transform: rotate(180deg); opacity: 1; }
+
+
+/* ==================== 2. MAIN CONTENT & HEADER ==================== */
+.main-content {
+    margin-left: var(--sidebar-width); transition: all 0.3s ease-in-out;
+    min-height: 100vh; display: flex; flex-direction: column;
+}
+
+.navbar-custom {
+    height: 75px; background: white; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    padding: 0 30px;
+}
+
+/* Dropdown Profile */
+.dropdown-menu-custom {
+    border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 12px;
+    padding: 10px; margin-top: 15px !important; min-width: 220px;
+}
+.dropdown-item {
+    border-radius: 8px; padding: 10px 15px; font-weight: 600; color: #475569;
+}
+.dropdown-item:hover { background-color: #f1f5f9; color: var(--primary); }
+.dropdown-toggle::after { display: none; }
+
+
+/* ==================== 4. FOOTER & UTILS ==================== */
+.footer-custom {
+    background-color: white; border-top: 1px solid #e2e8f0;
+    padding: 20px 30px; margin-top: auto;
+}
+.footer-link {
+    color: #64748b; text-decoration: none; margin-left: 20px; font-weight: 600;
+}
+.footer-link:hover { color: var(--primary); }
+
+
+/* ==================== 5. MOBILE RESPONSIVE ==================== */
+@media (max-width: 991.98px) {
+    .sidebar { left: -100%; }
+    .sidebar.active { left: 0; box-shadow: 5px 0 25px rgba(0,0,0,0.2); }
+    .main-content { margin-left: 0; }
+    .overlay-mobile {
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(2px);
+        z-index: 999; display: none;
+    }
+    .overlay-mobile.active { display: block; }
+}
+
+/* ==================== 6. PRELOADER / LOADING SCREEN ==================== */
+#preloader {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ffffff; /* Background putih bersih */
+    z-index: 99999; /* Paling atas menutupi semua */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* Animasi Spinner Keren */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(59, 130, 246, 0.2); /* Warna biru pudar */
+    border-top-color: var(--primary); /* Warna biru utama berputar */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Class untuk menyembunyikan loader */
+.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* Styling Dashboard Informatif */
+.card-stat {
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+    background: white;
+    padding: 20px;
+    transition: transform 0.2s;
+}
+.card-stat:hover { transform: translateY(-3px); }
+
+/* Progress Bar Bulat */
+.progress {
+    border-radius: 20px;
+    background-color: #f1f5f9;
+    overflow: hidden;
+}
+
+/* Tabel Jadwal Highlight */
+.bg-primary-soft { background-color: #eff6ff !important; }
+.bg-success-soft { background-color: #f0fdf4 !important; }
+.bg-warning-soft { background-color: #fefce8 !important; }
+.bg-info-soft { background-color: #e0f2fe !important; }
+.bg-danger-soft { background-color: #fef2f2 !important; }
+
+/* Tombol Aksi Cepat */
+.btn-outline-light:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
